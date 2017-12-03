@@ -1,4 +1,8 @@
 # ROS on Raspberry Pi
+Setting up the Raspberry Pi for use on this project. Specifically,
+* Use Ubuntu Mate on Raspberry Pi
+* Install ROS kinetic
+* setup SSH and a way to use it headless(by speaking out loud its IP address)
 ## Installing Ubuntu
 1. [Install Ubuntu Mate](https://ubuntu-mate.org/raspberry-pi/) on Raspberry Pi. Write to a micro SD card, per this website. To write to the SD card, I used gnome-disk-utility, which is the "disk" application on Ubuntu.
 Hope the "failed to start load kernel modules" error at boot doesn't cause problems with connecting to Arduino and such...(to [enable SSH](https://askubuntu.com/questions/921258/how-to-enable-ssh-on-boot-in-ubuntu-mate))
@@ -9,8 +13,7 @@ $sudo service NetworkManager restart (I don't know if this is really necessary)
 $nmcli con show (shows list of wifi networks available)
 $nmcli connection up <wifi SSID>
 ```
-
-1. Go to System -> Administration -> Software & Updates and check the checkboxes to repositories to allow “restricted,” “universe,” and “multiverse.”([per this site](https://www.intorobotics.com/how-to-install-ros-kinetic-on-raspberry-pi-3-ubuntu-mate/))
+1. Go to System -> Administration -> Software & Updates and check the checkboxes to repositories to allow “restricted,” “universe,” and “multiverse.”([per this "intorobotics" ite](https://www.intorobotics.com/how-to-install-ros-kinetic-on-raspberry-pi-3-ubuntu-mate/))
 
 1. try installing something, like fish or sl. You probably can't. There's an error like
 ```
@@ -22,7 +25,74 @@ So [per this website](https://askubuntu.com/questions/15433/unable-to-lock-the-a
 sudo rm /var/lib/apt/lists/lock
 ```
 
+## Installing ROS
+mostly based on the [intorobotics website](https://www.intorobotics.com/how-to-install-ros-kinetic-on-raspberry-pi-3-ubuntu-mate/)
 1. update packages. This could take ~90minutes. (per "Robot System" class notes)
 ```
 sudo apt dist-upgrade
+```
+1. setup source and key (I have no idea what I'm doing)
+```
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
+sudo apt update
+```
+1. Install (this also takes like an hour)
+```
+sudo apt-get install ros-kinetic-desktop-full
+```
+1. Initialize rosdep
+```
+sudo rosdep init
+rosdep update
+```
+1. set ROS environment variables
+```
+echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+1. create & initialize catkin workspace
+```
+mkdir -p ~/catkin_ws/src
+cd catkin_ws/src
+catkin_init_workspace
+cd ~/catkin_ws/
+catkin_make
+
+echo “source ~/catkin_workspace/devel/setup.bash” >> ~/.bashrc
+source ~/.bashrc
+```
+1. done! play aroung like:
+```
+roscore
+rosrun turtlesim turtlesim_node
+rosrun turtlesim turtle_teleop_key
+```
+1. btw you can make it speak with
+```
+espeak "I can speak!"
+```
+
+## Using SSH
+1. on client computer,
+```
+ssh yasu@192.168.3.255
+```
+It will probably fail. According to [here](https://qiita.com/sasayabaku/items/ff96f700d2b65fdf085e),
+```
+sudo ufw allow 22
+# sshの再起動
+sudo /etc/init.d/ssh restart
+# 起動時にsshの起動
+sudo systemctl enable ssh
+```
+## setup environment for Remote Desktop
+```
+sudo apt install xrdp
+sudo systemctl enable xrdp
+```
+## get the Pi to [speak its IP address on boot](https://darrenjw2.wordpress.com/2012/11/28/getting-a-headless-raspberry-pi-to-speak-its/)
+1. better have at least emacs
+```
+sudo apt install emacs24
 ```
