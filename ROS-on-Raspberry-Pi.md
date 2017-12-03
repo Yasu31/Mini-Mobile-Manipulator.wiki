@@ -39,7 +39,7 @@ sudo apt update
 ```
 1. Install (this also takes like an hour)
 ```
-sudo apt-get install ros-kinetic-desktop-full
+sudo apt install ros-kinetic-desktop-full
 ```
 1. Initialize rosdep
 ```
@@ -59,7 +59,7 @@ catkin_init_workspace
 cd ~/catkin_ws/
 catkin_make
 
-echo “source ~/catkin_workspace/devel/setup.bash” >> ~/.bashrc
+echo “source ~/catkin_ws/devel/setup.bash” >> ~/.bashrc
 source ~/.bashrc
 ```
 1. done! play aroung like:
