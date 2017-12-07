@@ -1,5 +1,34 @@
+# Install
 just run:
 ```
 sudo apt dist-upgrade;sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list';wget http://packages.ros.org/ros.key -O - | sudo apt-key add -;sudo apt update;sudo apt install ros-kinetic-desktop-full;sudo rosdep init;rosdep update;echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc;source ~/.bashrc;mkdir -p ~/catkin_ws/src;cd catkin_ws;sudo apt install python-catkin-tools;catkin build;echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
 ```
 irteusglで"no display is found"となってしまう...
+
+# tidbits
+## speed up Ubuntu
+[How to Speed up Ubuntu 16.04 and 17.04 in VirtualBox](https://www.linuxbabe.com/virtualbox/speed-up-ubuntu-virtualbox)
+
+## RVIZ doesn't work
+on VirtualBox
+
+[doesn't seem to work](https://answers.ros.org/question/228823/vm-rviz-inits-but-crashes-shortly-after-start/) when 3D acceleration is enabled on VirtualBox...
+
+One long-term solution is to [get VMware](https://blogs.vmware.com/kb/2015/04/import-oracle-virtualbox-virtual-machine-vmware-fusion-workstation-player.html)
+↓
+## RVIZ works on VMware, but the navigation demo is agonizingly slow...
+
+## possible solution: dual boot
+better ask someone first...
+
+https://askubuntu.com/questions/894036/what-is-the-current-best-way-to-dual-boot-a-mac-with-ubuntu-on-the-latest-10-12
+
+https://ottan.xyz/el-capitan-ubuntu-dual-boot-4020/
+
+https://www.lifewire.com/dual-boot-linux-and-mac-os-4125733
+
+https://answers.ros.org/question/41987/dual-boot-ubuntu-vs-virtualization/
+
+https://linuxnewbieguide.org/how-to-install-linux-on-a-macintosh-computer/
+
+https://linuxnewbieguide.org/how-to-install-linux-on-a-macintosh-computer/
