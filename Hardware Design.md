@@ -1,4 +1,5 @@
 # Hardware design
+better put in one  feature
 ## CAD data
 ### Kondo Kagaku servos
 made by [Kondo Kagaku](http://kondo-robot.com/)

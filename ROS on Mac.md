@@ -17,8 +17,9 @@ on VirtualBox
 One long-term solution is to [get VMware](https://blogs.vmware.com/kb/2015/04/import-oracle-virtualbox-virtual-machine-vmware-fusion-workstation-player.html)
 ↓
 ## RVIZ works on VMware, but the navigation demo is agonizingly slow...
+works fine for other, less cpu-intensive applications
 
-## possible solution: dual boot
+## possible solution in the future: dual boot
 better ask someone first...
 
 https://askubuntu.com/questions/894036/what-is-the-current-best-way-to-dual-boot-a-mac-with-ubuntu-on-the-latest-10-12
