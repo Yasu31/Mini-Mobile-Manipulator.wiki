@@ -1,5 +1,9 @@
 # Hardware design
-better put in one  feature
+better put in one feature that stands out
+
+# files
+* [KXR robot arm assembly manual](Kondo Robot arm/KXR-A5_AssyManual_V_1_0.pdf)
+* [parts list](Kondo Robot arm/parts.pdf)
 ## CAD data
 ### Kondo Kagaku servos
 made by [Kondo Kagaku](http://kondo-robot.com/)
