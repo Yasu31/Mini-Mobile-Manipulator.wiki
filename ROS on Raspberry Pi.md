@@ -86,13 +86,8 @@ sudo /etc/init.d/ssh restart
 # 起動時にsshの起動
 sudo systemctl enable ssh
 ```
+to do SSH, refer to [this page](https://github.com/Yasu31/transformer-robots-seminar) 
 ## setup environment for Remote Desktop
 ```
 sudo apt install xrdp
 sudo systemctl enable xrdp
-```
-## get the Pi to [speak its IP address on boot](https://darrenjw2.wordpress.com/2012/11/28/getting-a-headless-raspberry-pi-to-speak-its/)
-1. better have at least emacs
-```
-sudo apt install emacs24
-```
