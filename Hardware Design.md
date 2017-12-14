@@ -13,6 +13,7 @@ better put in one feature that stands out
 * find something [from here](http://www.sengoku.co.jp/mod/sgk_cart/search.php?cid=3829), like [this Li-Po](http://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-53KP#)?
 Do a lot of research if I'm using a battery!
 
+-> will probably use Kondo's 7.2V battery
 ## KXR robot arm
 6 ~ 7.4 V, probably ~2A
 ### powering options
@@ -34,9 +35,8 @@ based on [this page](https://www.raspberrypi.org/help/faqs/#power)
 * [Recom Switching Regulator, 6.5 → 18V Input, 5V Output, 1A](https://uk.rs-online.com/web/p/dc-dc-converters/6727124/?searchTerm=672-7124&relevancy-data=636F3D3126696E3D4931384E525353746F636B4E756D6265724D504E266C753D656E266D6D3D6D61746368616C6C26706D3D5E5C647B337D5B5C732D2F255C2E5D5C647B332C347D2426706F3D313426736E3D592673743D52535F53544F434B5F4E554D424552267573743D3637322D373132342677633D4E4F4E4526) : used [here](https://ianrenton.com/hardware/raspberry-tank/tank-day-9-power-to-the-pi/)
 * [V7805-1000](http://akizukidenshi.com/catalog/g/gM-06350/) : used for RasPi
 
-
 cf. schematics for [RaPiRo](http://doc.switch-science.com/rapiro/documents/servo-motor-controller-board.pdf) uses LD29150DT50R
-#### Linear & switching regulators
+
 cf. [SPACE LABORATORY西東京　ロボット研究所その１](http://www.hi-ho.ne.jp/spacelab/archives/3847/) [その２](http://www.hi-ho.ne.jp/spacelab/archives/tag/回路図/)
 
 ## Arduino nano
@@ -49,6 +49,17 @@ cf. [Vendor website (Chinese)](http://www.wch.cn/download/CH341SER_LINUX_ZIP.htm
 cf. [CH340 for Linux, on GitHub](https://github.com/lizard43/CH340G)
 ### powering options
 directly connect USB to Raspberry Pi, thus using 5V. Amp draw should be negligible.
+# electronic components
+## [SI-8050S](http://akizukidenshi.com/catalog/g/gK-06733/)
+Components I'll use:
+* Heat sink: put in screw before soldering
+* [150μF capacitor](http://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-4J4L)
+* 1000μF capacitor
+* Schottky barrier diode [1N5822](http://akizukidenshi.com/catalog/g/gI-02229/)
+## エッチング用基盤 100mm x 150mm
+ロッカーに置いてあります
+## 9DOF motion sensor [LSM9DS1](https://www.switch-science.com/catalog/2734/)
+so cheap compared to the others! Operates at 3.3V
 
 # CAD data
 ## Autodesk Fusion 360 for modeling

@@ -78,7 +78,7 @@ $ cd /etc/init.d
 $ sudo chmod a+x sendIPemail
 $ sudo update-rc.d -f sendIPemail defaults
 ```
-use the address after "src" in the email(I set up eduroam & iPhone's hotspot with it)
+use the IP address after "src" in the email(I set up eduroam & iPhone's hotspot with it)
 
 **As a bonus, by running the script with arguments, it can send any email you want it to!**
 ```
