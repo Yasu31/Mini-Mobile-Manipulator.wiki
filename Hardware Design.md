@@ -5,6 +5,10 @@ better put in one feature that stands out
 * [KXR robot arm assembly manual](Kondo_Robot_arm/KXR-A5_AssyManual_V_1_0.pdf)
 * [parts list](Kondo_Robot_arm/parts.pdf)
 
+# Manufacturing
+was going to use a 3D printer, but laser-cutting may be better?
+
+[Video-How I design a laser cut box in Fusion360](https://www.youtube.com/watch?time_continue=301&v=vT_FH3lL-3A)
 # specs & notes
 ## battery
 * 6.6 V, 1450 mAh [Li-fe battery](http://kondo-robot.com/product/life_f2_1450)
