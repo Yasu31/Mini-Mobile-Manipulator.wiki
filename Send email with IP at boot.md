@@ -78,6 +78,15 @@ $ cd /etc/init.d
 $ sudo chmod a+x sendIPemail
 $ sudo update-rc.d -f sendIPemail defaults
 ```
+You may have to change the settings for wifi so all users can connect to it (wifi icon in status bar -> edit connections -> "All users may connect to this network")
+
+Or set it to [auto login](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=145684) at startup
+
+Edit /usr/share/lightdm/lightdm.conf.d/60-lightdm-gtk-greeter.conf to say
+```
+autologin-user=pi
+```
+
 use the IP address after "src" in the email(I set up eduroam & iPhone's hotspot with it)
 
 **As a bonus, by running the script with arguments, it can send any email you want it to!**

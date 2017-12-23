@@ -64,8 +64,10 @@ Components I'll use:
 ロッカーに置いてあります
 ## 9DOF motion sensor [LSM9DS1](https://www.switch-science.com/catalog/2734/)
 so cheap compared to the others! Operates at 3.3V
+
 [Raspberry Pi library for this](https://github.com/akimach/LSM9DS1_RaspberryPi_Library)
 
+[Arduino Library](https://github.com/sparkfun/LSM9DS1_Breakout)
 # CAD data
 ## Autodesk Fusion 360 for modeling
 free for students!
