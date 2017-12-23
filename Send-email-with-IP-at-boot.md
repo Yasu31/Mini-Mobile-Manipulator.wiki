@@ -1,11 +1,13 @@
 # Send email with IP address
 Since I will be using Raspberry Pi without a monitor, a way to find out the IP address is needed to connect with SSH.
 
+For the raspberry pi to boot without a monitor,`$sudo raspi-config` and `Boot Options` -> `Desktop/CLI` and choose `Console Text console`.
+
 One method is to speak the IP address, as per this website ([Getting a headless Raspberry Pi to speak its IP address on boot](https://darrenjw2.wordpress.com/2012/11/28/getting-a-headless-raspberry-pi-to-speak-its/)), but it's not always realistic to write down what the Pi speaks every time.
 
 Based on this [RPi Email IP On Boot Debian](https://elinux.org/RPi_Email_IP_On_Boot_Debian) and the previous website, I was able to send an email to my Gmail at boot:
 
-save this script to somewhere (e.g. ~/Documents/startup_mailer.py)
+1. save this script to somewhere (e.g. ~/Documents/startup_mailer.py)
 ```python
 __author__ = 'Cody Giles'
 __license__ = "Creative Commons Attribution-ShareAlike 3.0 Unported License"
@@ -64,30 +66,31 @@ smtpserver.sendmail(gmail_user, [to], msg.as_string())
 smtpserver.quit()
 
 ```
-create a bash script(?) that runs at boot
+1. add a script to /etc/rc.local. Don't use ~/, use absolute address.
+```python
+python /home/pi/Documents/startup_mailer.py
 ```
-$ sudo emacs /etc/init.d/sendIPemail
-in emacs,
-#! /bin/sh
-# /etc/init.d/sendIPemail
-sleep 5
-python ~/Documents/startup_mailer.py
+1. per [this website](https://qiita.com/msrks/items/5201ae15d0e1f8de5946), create and edit `/etc/systemd/system/rc-local.service`
 ```
-then, set it up to run at startup
-```
-$ cd /etc/init.d
-$ sudo chmod a+x sendIPemail
-$ sudo update-rc.d -f sendIPemail defaults
-```
-You may have to change the settings for wifi so all users can connect to it (wifi icon in status bar -> edit connections -> "All users may connect to this network")
+[Unit]
+Description=/etc/rc.local compatibility
 
-Or set it to [auto login](https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=145684) at startup
+[Service]
+Type=oneshot
+ExecStart=/etc/rc.local
+# disable timeout logic
+TimeoutSec=0
+#StandardOutput=tty
+RemainAfterExit=yes
+SysVStartPriority=99
 
-Edit /usr/share/lightdm/lightdm.conf.d/60-lightdm-gtk-greeter.conf to say
+[Install]
+WantedBy=multi-user.target
 ```
-autologin-user=pi
+1. Finally, do this
 ```
-
+systemctl enable rc-local.service
+```
 use the IP address after "src" in the email(I set up eduroam & iPhone's hotspot with it)
 
 **As a bonus, by running the script with arguments, it can send any email you want it to!**
