@@ -17,6 +17,7 @@ import subprocess
 import smtplib
 from email.mime.text import MIMEText
 import datetime
+import sys
 
 def connect_type(word_list):
     """ This function takes a list of words, then, depeding which key word, returns the corresponding
