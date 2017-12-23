@@ -51,6 +51,10 @@ rosdep update
 echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
+1. install python-catkin-tools(which includes "catkin build")
+```
+sudo apt install python-catkin-tools
+```
 1. create & initialize catkin workspace
 ```
 mkdir -p ~/catkin_ws/src
