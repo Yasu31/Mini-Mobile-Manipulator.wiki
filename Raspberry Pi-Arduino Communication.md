@@ -82,6 +82,7 @@ sudo pip install smbus-cffi
 ```
 ### run examples
 1. Connect cables- on the Arduino nano, A4=SDA and A5=SCL. Connect 1kΩ resistors between 5V and these pins.
+1. check if it's really connected, with `sudo i2cdetect -y 1`
 1. On the Arduino, load demo_i2c sketch
 1. On the RasPi, run the demo_i2c.py script
 ### Pin Layout
