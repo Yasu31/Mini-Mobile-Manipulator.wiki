@@ -51,6 +51,10 @@ rosdep update
 echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
+1. install python-catkin-tools(which includes "catkin build")
+```
+sudo apt install python-catkin-tools
+```
 1. create & initialize catkin workspace
 ```
 mkdir -p ~/catkin_ws/src
@@ -94,15 +98,9 @@ source ~/.bashrc
 ## Using SSH
 1. on client computer,
 ```
-ssh yasu@192.168.3.255
+ssh pi@192.168.3.255
 ```
-It will probably fail. According to [here](https://qiita.com/sasayabaku/items/ff96f700d2b65fdf085e),
-```
-sudo ufw allow 22
-# sshの再起動
-sudo /etc/init.d/ssh restart
-# 起動時にsshの起動
-sudo systemctl enable ssh
+It will probably fail. Do `sudo raspi-config` and enable SSH.
 ```
 to do SSH, refer to [this page](https://github.com/Yasu31/transformer-robots-seminar)
 ## setup environment for Remote Desktop
