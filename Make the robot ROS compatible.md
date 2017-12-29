@@ -56,7 +56,7 @@ Mostly based on [ROS-Industrial Create a URDF for an Industrial Robot](http://wi
 1. open one link on your CAD software
 1. align CAD model so X axis is forward, Z axis is up(when the robot is at its initial position)
 1. move CAD model so that the origin is at the joint on the base side. These steps aren't really necessary, but by doing this it's easier to assemble the robot later
-![urdf cad](https://github.com/Yasu31/fantastic-octo-parakeet/blob/master/img/urdf_cad.png)
+![urdf cad](https://github.com/Yasu31/Mini-Mobile-Manipulator/blob/master/img/urdf_cad.png)
 1. export as STL.
 1. Use that STL in the URDF file like this: ```<mesh scale="0.001 0.001 0.001" filename="package://mmm_description/meshes/link0.stl"/>``` scaling is necessary because the units in Fusion 360 is millimeters, while in URDF it's meters.
 1. create joints and links. It would typically be like:
@@ -91,11 +91,18 @@ Mostly based on [ROS-Industrial Create a URDF for an Industrial Robot](http://wi
   <inertial></inertial> -->
 </link>
 ```
+
+## Control actual robot arm through ROS
+I'm not really sure where to start... I'll need to send commands about joint angles, and also receive data about the actual angles as well(and the two data won't necessarily match.) Resources probably useful are:
+* [ROS control](http://wiki.ros.org/ros_control)
+* [Using the robot state publisher on your own robot](http://wiki.ros.org/robot_state_publisher/Tutorials/Using%20the%20robot%20state%20publisher%20on%20your%20own%20robot)
+
 ## links
 * [ROS arm project on GitHub by jmichiels](https://github.com/jmichiels/arm): I referenced this project quite a lot in creating my code.
 * [URDF tutorial: Building a Visual Robot Model with URDF from Scratch](http://wiki.ros.org/urdf/Tutorials/Building%20a%20Visual%20Robot%20Model%20with%20URDF%20from%20Scratch)
 * [ロボットをURDFで記述する](http://ishi.main.jp/ros/ros_create_urdf.html)
 * [ROS-Industrial Create a URDF for an Industrial Robot](http://wiki.ros.org/Industrial/Tutorials/Create%20a%20URDF%20for%20an%20Industrial%20Robot)
+* [URDF XML specifications](http://wiki.ros.org/urdf/XML)
 
 
 # set up to use with MoveIt!

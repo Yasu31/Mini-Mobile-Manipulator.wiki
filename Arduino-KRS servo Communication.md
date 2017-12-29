@@ -1,8 +1,5 @@
 # Communication between Arduino and KRS servos
 
-
-
-
 You can connect the Arduino and ICS converter board like this:
 [[https://github.com/Yasu31/fantastic-octo-parakeet/blob/master/img/ICS_connect.png]]
 
@@ -13,3 +10,14 @@ So the solutions are:
 * Have the RasPi and Arduino communicate over something other than USB serial.
 
 Will try to do the latter for now.
+
+## wiring
+ICS converter board | Arduino nano
+TX | RX
+RX | TX
+EN_IN | Digital pin(assign in Arduino sketch)
+Vout | Vin (if you want to power the Arduino from converter board)
+IOREF | REF
+GND | GND
+
+[ヒューマノイド研究部活動ブログ:近藤科学のICS変換基板を使ってみた](http://robototakutdu.blog33.fc2.com/blog-entry-388.html)
