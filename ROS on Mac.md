@@ -19,6 +19,7 @@ One long-term solution is to [get VMware](https://blogs.vmware.com/kb/2015/04/im
 ## RVIZ works on VMware, but the navigation demo is agonizingly slow...
 works fine for other, less cpu-intensive applications
 
+Gazebo doesn't work on VMWare when 3D acceleration is enabled -> add "export SVGA_VGPU10=0" to ~/.bashrc([source:VMWareでvmw_ioctl_command error Invalid argument.で落ちる場合](https://qiita.com/kkoba84/items/dfa23f87b0c94d0a6935))
 ## possible solution in the future: dual boot
 better ask someone first...
 

@@ -4,7 +4,7 @@ Setting up the Raspberry Pi for use on this project. Specifically,
 * Install ROS kinetic
 * setup SSH and a way to use it headless(by speaking out loud its IP address)
 ## Installing Ubuntu
-1. [Install Ubuntu Mate](https://ubuntu-mate.org/raspberry-pi/) on Raspberry Pi. Write to a micro SD card, per this website. To write to the SD card, I used gnome-disk-utility, which is the "disk" application on Ubuntu.
+1. [Install Ubuntu Mate](https://ubuntu-mate.org/raspberry-pi/) on Raspberry Pi. Write to a micro SD card. To write to the SD card, I used gnome-disk-utility, which is the "disk" application on Ubuntu. On Mac or Windows, [Etcher](etcher.io) is probably much much better than using a stupid character-only interface.
 Hope the "failed to start load kernel modules" error at boot doesn't cause problems with connecting to Arduino and such...(to [enable SSH](https://askubuntu.com/questions/921258/how-to-enable-ssh-on-boot-in-ubuntu-mate))
 
 1. I was not able to connect to wifi through the GUI, I instead had to do it through the terminal as such:

@@ -1,0 +1,102 @@
+# Make the robot ROS compatible
+
+## Multiple catkin workspaces
+[ROS catkin tutorials: Overlaying with catkin workspaces](http://wiki.ros.org/catkin/Tutorials/workspace_overlaying)
+
+"Overlaying refers to building and using a ROS package from source on top of an existing version of that same package. " -> I can have multiple versions of ROS programs, or multiple catkin workspaces.
+```
+create new catkin workspace
+$ mkdir overlay_ws
+$ cd ~/overlay_ws
+prepare src folder (this apparently works even when there is already a older names "src"; this way, I was able to work on a ROS project I found on GitHub)
+$ wstool init src
+add ROS packages
+$ cd ~/overlay_ws/src
+$ wstool set ros_tutorials --git git://github.com/ros/ros_tutorials.git
+$ wstool update
+I don't really have to use wstool to import files to /src.
+
+$ source /opt/ros/lunar/setup.bash
+$ cd ~/overlay_ws/
+$ catkin build
+
+$ source devel/setup.bash
+```
+## Create catkin package
+[ROS Tutorials: catkin creating package](http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage)
+
+But before that... [what is catkin](http://wiki.ros.org/catkin/conceptual_overview)?
+"the official build system of ROS"(Build systems are software tools designed to automate the process of program compilation. [cs.virginia.edu](https://www.cs.virginia.edu/~dww4s/articles/build_systems.html))
+
+must include
+* a catkin compliant package.xml file.
+* CMakeLists.txt which uses catkin.
+```
+$ catkin_create_pkg <package name> std_msgs rospy roscpp
+```
+edit the package.xml with your information.
+
+## contents of catkin package
+(This is heavily based on the ROS arm project by jmichels)
+### src/mmm_control
+### src/mmm_description
+Defines the robot. Contains URDF file. mmm is the name of the robot(Mini Mobile Manipulator). Comments for some of the files:
+* descriptions.launch: loads the robot's URDF to parameter robot_description.
+* rviz.launch: launches rviz... the config file for RVIZ(extension is "??.rviz") can be loaded.
+* mmm.rviz: config file for RVIZ
+* mmm.urdf.xacro: URDF file (written with the xacro macro as well) of the robot.
+### src/mmm_gazebo
+### src/mmm_moveit
+* moveit.launch
+## create URDF
+### complete workflow
+<!-- explain about the URDF file, STLs and the macros I wrote. Make it so I can totally replicate what I did, later! -->
+<!-- maybe use photos too -->
+Mostly based on [ROS-Industrial Create a URDF for an Industrial Robot](http://wiki.ros.org/Industrial/Tutorials/Create%20a%20URDF%20for%20an%20Industrial%20Robot)
+1. open one link on your CAD software
+1. align CAD model so X axis is forward, Z axis is up(when the robot is at its initial position)
+1. move CAD model so that the origin is at the joint on the base side. These steps aren't really necessary, but by doing this it's easier to assemble the robot later
+![urdf cad](https://github.com/Yasu31/fantastic-octo-parakeet/blob/master/img/urdf_cad.png)
+1. export as STL.
+1. Use that STL in the URDF file like this: ```<mesh scale="0.001 0.001 0.001" filename="package://mmm_description/meshes/link0.stl"/>``` scaling is necessary because the units in Fusion 360 is millimeters, while in URDF it's meters.
+1. create joints and links. It would typically be like:
+```xml
+<!-- "index" contains index of the joint -->
+<!-- creates joint between link {index-1} and {index} -->
+<joint name="link${index-1}_link${index}_joint" type="revolute">
+  <parent link="link${index-1}"/>
+  <child link="link${index}"/>
+  <!-- In CAD, find out the position of the joint on link{index-1}.  -->
+  <origin xyz="0.1 0.3 0"/>
+  <axis xyz="0 1 0"/>
+  <limit
+    effort="40.0"
+    velocity="1.0"
+    lower="${-PI}"
+    upper="${PI}"/>
+</joint>
+
+<!-- creates link {index} -->
+<link name="link${index}">
+  <visual>
+    <geometry>
+      <!-- the STL is exported from Fusion 360 in millimeters, while URDF expects it in meters.
+    Therefore, scaling is required. -->
+      <mesh scale="0.001 0.001 0.001" filename="package://mmm_description/meshes/link${index}.stl"/>
+    </geometry>
+    <material name="gray"/>
+  </visual>
+  <!--
+  <collision></collision>
+  <inertial></inertial> -->
+</link>
+```
+## links
+* [ROS arm project on GitHub by jmichiels](https://github.com/jmichiels/arm): I referenced this project quite a lot in creating my code.
+* [URDF tutorial: Building a Visual Robot Model with URDF from Scratch](http://wiki.ros.org/urdf/Tutorials/Building%20a%20Visual%20Robot%20Model%20with%20URDF%20from%20Scratch)
+* [ロボットをURDFで記述する](http://ishi.main.jp/ros/ros_create_urdf.html)
+* [ROS-Industrial Create a URDF for an Industrial Robot](http://wiki.ros.org/Industrial/Tutorials/Create%20a%20URDF%20for%20an%20Industrial%20Robot)
+
+
+# set up to use with MoveIt!
+[Moveit setup assistant](http://docs.ros.org/kinetic/api/moveit_tutorials/html/doc/setup_assistant/setup_assistant_tutorial.html)
