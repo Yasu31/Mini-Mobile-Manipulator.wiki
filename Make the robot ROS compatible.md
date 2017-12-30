@@ -96,14 +96,16 @@ Mostly based on [ROS-Industrial Create a URDF for an Industrial Robot](http://wi
 I'm not really sure where to start... I'll need to send commands about joint angles, and also receive data about the actual angles as well(and the two data won't necessarily match.) Resources probably useful are:
 * [ROS control](http://wiki.ros.org/ros_control)
 * [Using the robot state publisher on your own robot](http://wiki.ros.org/robot_state_publisher/Tutorials/Using%20the%20robot%20state%20publisher%20on%20your%20own%20robot)
-
+* [ros_control: an overview](https://vimeo.com/107507546)
+* (Using ROS on your custom robot)[http://wiki.ros.org/ROS/Tutorials#Using_ROS_on_your_custom_Robot]
 ## links
 * [ROS arm project on GitHub by jmichiels](https://github.com/jmichiels/arm): I referenced this project quite a lot in creating my code.
+* [Five DOF arm project on GitHub by ferasboulala](https://github.com/ferasboulala/five_dof_robot_arm)
 * [URDF tutorial: Building a Visual Robot Model with URDF from Scratch](http://wiki.ros.org/urdf/Tutorials/Building%20a%20Visual%20Robot%20Model%20with%20URDF%20from%20Scratch)
 * [ロボットをURDFで記述する](http://ishi.main.jp/ros/ros_create_urdf.html)
 * [ROS-Industrial Create a URDF for an Industrial Robot](http://wiki.ros.org/Industrial/Tutorials/Create%20a%20URDF%20for%20an%20Industrial%20Robot)
 * [URDF XML specifications](http://wiki.ros.org/urdf/XML)
-
+* [GitHub robot arm projects](https://github.com/topics/robot-arm)
 
 # set up to use with MoveIt!
 [Moveit setup assistant](http://docs.ros.org/kinetic/api/moveit_tutorials/html/doc/setup_assistant/setup_assistant_tutorial.html)

@@ -87,7 +87,13 @@ sudo pip install smbus-cffi
 1. On the RasPi, run the demo_i2c.py script
 ### Pin Layout
 [[https://github.com/Yasu31/fantastic-octo-parakeet/blob/master/img/raspi.png]]
+
+# let's try to send data as efficiently as realistically possible!
+
 ### reference
 * [How to Work with I2C Communication in Raspberry Pi
 ](http://radiostud.io/howto-i2c-communication-rpi/)
 * [Github for the tutorial above](https://github.com/suryasundarraj/rpi-series)
+* [Convert a list of characters into a string Python](https://stackoverflow.com/questions/4481724/convert-a-list-of-characters-into-a-string)
+* [smbus2](https://github.com/kplindegaard/smbus2)
+* [Converting an int or String to a char array on Arduino](https://stackoverflow.com/questions/7383606/converting-an-int-or-string-to-a-char-array-on-arduino)
