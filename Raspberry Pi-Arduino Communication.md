@@ -80,15 +80,57 @@ sudo apt install build-essential libi2c-dev i2c-tools python-dev libffi-dev
 sudo pip install cffi
 sudo pip install smbus-cffi
 ```
-### run examples
+### run
 1. Connect cables- on the Arduino nano, A4=SDA and A5=SCL. Connect 1kΩ resistors between 5V and these pins.
 1. check if it's really connected, with `sudo i2cdetect -y 1`
-1. On the Arduino, load demo_i2c sketch
-1. On the RasPi, run the demo_i2c.py script
 ### Pin Layout
 [[https://github.com/Yasu31/fantastic-octo-parakeet/blob/master/img/raspi.png]]
 
-# let's try to send data as efficiently as realistically possible!
+Tried to send data as compactly as possible. In Arduino, integer is a two-byte data, expressed with [twos complement](https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html) so it can handle -2^15 to 2^15.
+
+# Python and Arduino code
+## i2c.py
+uses [smbus2 Library](https://github.com/kplindegaard/smbus2) by kplindegaard for i2c communication.
+### writeData()
+input: noun, verb  both integers
+sends 5 bytes
+* byte[0]:0
+* byte[1~2]:noun
+* byte[3~4]:verb
+noun is the thing I want to control, verb is how I want to control it(change joint 0 angle to 40 -> noun=0, verb=40). Of course, inspired by the [Apollo DSKY interface](https://en.wikipedia.org/wiki/Apollo_Guidance_Computer#DSKY_interface).
+
+### readData()
+reads NUM_BYTES bytes (max is 32), and converts it to a list of NUM_BYTES/2 integers. I still need to decide which value at which index means what, but for now, the first 7 values correspond to the servo angles.
+
+### bytes2Int(bytes):
+receive a list of bytes that signify an integer, and returns the integer.
+
+## raspi_comm.ino (inside "MMM" Arduino project)
+### bytes2Val(byteArray)
+converts two bytes into one integer ( -2^15 ~ 2^15 )
+### receiveData()
+callback function when data is received over i2c
+
+expects 5 bytes to arrive(because it should have come from writeData() in i2c.py)
+
+parses the noun and verb, and takes appropriate action based on the pair.
+### val2Bytes()
+converts integer to two bytes, for sending
+### sendData()
+sends data to RasPi. bytesToSend is NUM_BYTES long, and
+* bytesToSend[0~13]: angles (degrees*100, so I don't have to deal with floating points) of the 7 servos
+* bytesToSend[14~19]: 6 IMU measurements
+* the rest of bytesToSend: other data (voltage measurement of the battery?)
+
+## issue
+Some values received over i2c have errors!! I must mitigate the noise!!
+
+-> possible solutions:
+* algorithm to ignore noise
+* use smbus, not smbus2
+* no, I don't want to use another communication method
+* maybe I can improve that with wiring
+* i2c clock speed
 
 ### reference
 * [How to Work with I2C Communication in Raspberry Pi
@@ -97,3 +139,6 @@ sudo pip install smbus-cffi
 * [Convert a list of characters into a string Python](https://stackoverflow.com/questions/4481724/convert-a-list-of-characters-into-a-string)
 * [smbus2](https://github.com/kplindegaard/smbus2)
 * [Converting an int or String to a char array on Arduino](https://stackoverflow.com/questions/7383606/converting-an-int-or-string-to-a-char-array-on-arduino)
+* [error on pip](https://stackoverflow.com/questions/36394101/pip-install-locale-error-unsupported-locale-setting)
+* use $rossetip with `sudo apt install ros-kinetic-jsk-tools`
+* https://answers.ros.org/question/9679/nodes-with-2-computers/

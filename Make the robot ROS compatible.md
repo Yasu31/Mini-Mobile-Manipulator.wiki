@@ -92,12 +92,28 @@ Mostly based on [ROS-Industrial Create a URDF for an Industrial Robot](http://wi
 </link>
 ```
 
+## get current joint positions
+cf. [Using the robot state publisher on your own robot](http://wiki.ros.org/robot_state_publisher/Tutorials/Using%20the%20robot%20state%20publisher%20on%20your%20own%20robot)
+
+I need to create a ROS node that publishes [JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html) to rostopic joint_states. That is done in the code arduino_ROS_bridge.py. This also imports the i2c.py code that deals with i2c communication with the Arduino.
+
+Before running that Python code, I needed to install quite a few programs:
+```
+pip3 install pyYAML
+pip3 install rospkg
+pip3 install catkin_pkg
+and some more stuff
+```
+Example of a python script publishing to a rostopic [can be found here](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29).
+
 ## Control actual robot arm through ROS
 I'm not really sure where to start... I'll need to send commands about joint angles, and also receive data about the actual angles as well(and the two data won't necessarily match.) Resources probably useful are:
 * [ROS control](http://wiki.ros.org/ros_control)
 * [Using the robot state publisher on your own robot](http://wiki.ros.org/robot_state_publisher/Tutorials/Using%20the%20robot%20state%20publisher%20on%20your%20own%20robot)
 * [ros_control: an overview](https://vimeo.com/107507546)
 * (Using ROS on your custom robot)[http://wiki.ros.org/ROS/Tutorials#Using_ROS_on_your_custom_Robot]
+
+
 ## links
 * [ROS arm project on GitHub by jmichiels](https://github.com/jmichiels/arm): I referenced this project quite a lot in creating my code.
 * [Five DOF arm project on GitHub by ferasboulala](https://github.com/ferasboulala/five_dof_robot_arm)

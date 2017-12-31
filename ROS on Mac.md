@@ -23,6 +23,12 @@ Gazebo doesn't work on VMWare when 3D acceleration is enabled -> add "export SVG
 ## possible solution in the future: dual boot
 better ask someone first...
 
+## subscribing to rostopics from another computer
+Make sure that both computers are on the same network. Then, set ROS_IP and ROS_HOSTNAME to each computer's own IP address. That can be done immediately with `rossetip`, one of the tools included in `ros-kinetic-jsk-tools`. (This must be done on both of the PCs! )
+Also, set ROS_MASTER_URI to:
+* for the master computer, `$export ROS_MASTER_URI=http://localhost:11311`
+* for the guest(?) computer, `$export ROS_MASTER_URI=http://<IP address of master>:11311`
+
 https://askubuntu.com/questions/894036/what-is-the-current-best-way-to-dual-boot-a-mac-with-ubuntu-on-the-latest-10-12
 
 https://ottan.xyz/el-capitan-ubuntu-dual-boot-4020/
