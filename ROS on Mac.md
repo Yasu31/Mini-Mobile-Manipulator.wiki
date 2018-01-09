@@ -20,6 +20,8 @@ One long-term solution is to [get VMware](https://blogs.vmware.com/kb/2015/04/im
 works fine for other, less cpu-intensive applications
 
 Gazebo doesn't work on VMWare when 3D acceleration is enabled -> add "export SVGA_VGPU10=0" to ~/.bashrc([source:VMWareでvmw_ioctl_command error Invalid argument.で落ちる場合](https://qiita.com/kkoba84/items/dfa23f87b0c94d0a6935))
+
+[Install open-vm-tools and open-vm-tools-desktop](https://qiita.com/y_minowa/items/8032a80b02432db0f5c2)
 ## possible solution in the future: dual boot
 better ask someone first...
 
@@ -28,6 +30,9 @@ Make sure that both computers are on the same network. Then, set ROS_IP and ROS_
 Also, set ROS_MASTER_URI to:
 * for the master computer, `$export ROS_MASTER_URI=http://localhost:11311`
 * for the guest(?) computer, `$export ROS_MASTER_URI=http://<IP address of master>:11311`
+
+## CONNECTING BETWEEN UBUNTU ON VMWARE and raspi
+http://aelkus.github.io/blog/2016-02-17-robot_networking.html
 
 https://askubuntu.com/questions/894036/what-is-the-current-best-way-to-dual-boot-a-mac-with-ubuntu-on-the-latest-10-12
 

@@ -3,6 +3,11 @@ Setting up the Raspberry Pi for use on this project. Specifically,
 * Use Ubuntu Mate on Raspberry Pi
 * Install ROS kinetic
 * setup SSH and a way to use it headless(by speaking out loud its IP address)
+
+## connect to wifi
+```sudo nmcli d wifi connect <your SSID> password <your password> iface wlan0```
+but it feels stupid setting up wifi with CUI, so might as well temporarily enable GUI. (IP email at boot is disabled after this switch, you must configure it again)
+
 ## Installing Ubuntu
 1. [Install Ubuntu Mate](https://ubuntu-mate.org/raspberry-pi/) on Raspberry Pi. Write to a micro SD card. To write to the SD card, I used gnome-disk-utility, which is the "disk" application on Ubuntu. On Mac or Windows, [Etcher](etcher.io) is probably much much better than using a stupid character-only interface.
 Hope the "failed to start load kernel modules" error at boot doesn't cause problems with connecting to Arduino and such...(to [enable SSH](https://askubuntu.com/questions/921258/how-to-enable-ssh-on-boot-in-ubuntu-mate))
@@ -107,3 +112,18 @@ to do SSH, refer to [this page](https://github.com/Yasu31/transformer-robots-sem
 ```
 sudo apt install xrdp
 sudo systemctl enable xrdp
+
+```
+
+## [send files through SSH](https://help.ubuntu.com/community/SSH/TransferFiles)
+
+scp <file> <username>@<IP address or hostname>:<Destination>
+
+## [mount a remote system through SSH](https://github.com/libfuse/sshfs)
+
+this allows you to use the files as though it's on your computer
+    $ sshfs euclid@192.168.97.159:/home/euclid/Documents/GitHub/transformer-robots-seminar ~/Documents/test
+to unmount,
+    $ fusermount -u ~/Documents/test
+Or
+    $ umount ~/Documents/test

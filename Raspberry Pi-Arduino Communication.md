@@ -98,6 +98,10 @@ sends 5 bytes
 * byte[1~2]:noun
 * byte[3~4]:verb
 noun is the thing I want to control, verb is how I want to control it(change joint 0 angle to 40 -> noun=0, verb=40). Of course, inspired by the [Apollo DSKY interface](https://en.wikipedia.org/wiki/Apollo_Guidance_Computer#DSKY_interface).
+* noun 0~6: send angle commands to servos. angle*100 (-32.1 degrees would be verb=-3210)
+* noun 10~16: set servo free or controlled (verb=0 is free, verb=1 is controlled)
+* noun 20, 21: wheels (verb>0 is go forward, verb=0 is stop, verb<0 is go backwards)
+
 
 ### readData()
 reads NUM_BYTES bytes (max is 32), and converts it to a list of NUM_BYTES/2 integers. I still need to decide which value at which index means what, but for now, the first 7 values correspond to the servo angles.
@@ -139,6 +143,6 @@ Some values received over i2c have errors!! I must mitigate the noise!!
 * [Convert a list of characters into a string Python](https://stackoverflow.com/questions/4481724/convert-a-list-of-characters-into-a-string)
 * [smbus2](https://github.com/kplindegaard/smbus2)
 * [Converting an int or String to a char array on Arduino](https://stackoverflow.com/questions/7383606/converting-an-int-or-string-to-a-char-array-on-arduino)
-* [error on pip](https://stackoverflow.com/questions/36394101/pip-install-locale-error-unsupported-locale-setting)
+* [error on pip](https://stackoverflow.com/questions/36394101/pip-install-locale-error-unsupported-locale-setting)-> `export LC_ALL=C`
 * use $rossetip with `sudo apt install ros-kinetic-jsk-tools`
 * https://answers.ros.org/question/9679/nodes-with-2-computers/

@@ -8,7 +8,7 @@
 create new catkin workspace
 $ mkdir overlay_ws
 $ cd ~/overlay_ws
-prepare src folder (this apparently works even when there is already a older names "src"; this way, I was able to work on a ROS project I found on GitHub)
+prepare src folder (this apparently works even when there is already a older names "src"; this way, I was able to work on a ROS project I found on GitHub. You may need to delete file called .rosinstall at src/.)
 $ wstool init src
 add ROS packages
 $ cd ~/overlay_ws/src
@@ -113,6 +113,10 @@ I'm not really sure where to start... I'll need to send commands about joint ang
 * [ros_control: an overview](https://vimeo.com/107507546)
 * (Using ROS on your custom robot)[http://wiki.ros.org/ROS/Tutorials#Using_ROS_on_your_custom_Robot]
 
+## Launch files
+use [`<include>`](http://wiki.ros.org/roslaunch/XML/include) to call launch files from launch files
+
+make the script executable with `chmod +x script.py`
 
 ## links
 * [ROS arm project on GitHub by jmichiels](https://github.com/jmichiels/arm): I referenced this project quite a lot in creating my code.
