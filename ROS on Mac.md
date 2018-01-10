@@ -31,6 +31,9 @@ Also, set ROS_MASTER_URI to:
 * for the master computer, `$export ROS_MASTER_URI=http://localhost:11311`
 * for the guest(?) computer, `$export ROS_MASTER_URI=http://<IP address of master>:11311`
 
+http://wiki.ros.org/ROS/NetworkSetup
+
+I was STILL unable to set up two-way communication- It was due to the combination of eduroam and vmware; eduroam didn't let the virtual machine use the "bridged connection", without which the Pi can't find the VM Ubuntu. (that's why Pi can't ping VM but the other way around was possible) So use other wifi available instead.
 ## CONNECTING BETWEEN UBUNTU ON VMWARE and raspi
 http://aelkus.github.io/blog/2016-02-17-robot_networking.html
 
