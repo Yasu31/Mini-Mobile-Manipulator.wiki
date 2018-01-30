@@ -36,3 +36,16 @@ pub=rospy.Publisher('audio', Int32, queue_size=10)
 rospy.init_node('talker', anonymous=True)
 pub.publish(2)
 ```
+## R2D2 sounds
+located in catkin_ws/src/mmm_control/audio
+* 1 scream
+* 2 cute beep
+* 6 startup
+* 7 cute beep
+* 9 comment
+* 10 zoom
+* 13 complain
+* 16 whistle
+* 17 roger
+* 21 drop dead
+* 22 assortment

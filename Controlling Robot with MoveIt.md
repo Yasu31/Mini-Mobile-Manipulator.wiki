@@ -70,6 +70,9 @@ In a Python script, set up a callback function for rostopic /joint_trajectory_ac
 * FollowJointTrajectory.goal.trajectory.points[i].positions[j]: ith time, jth joint
 * FollowJointTrajectory.goal.trajectory.joint_names[j]: jth joint name
 
+## move robot to preset pose
+use [named targets](https://answers.ros.org/question/253399/easy-access-to-robot-poses-created-using-the-moveit-setup-assistant/): [documentation](http://docs.ros.org/indigo/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html#af6850334bb1b4f12e457257550d5f92c)
+
 ## links I should really read:
 http://wiki.ros.org/robot_mechanism_controllers/JointTrajectoryActionController
 

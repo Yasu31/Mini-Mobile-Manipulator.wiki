@@ -5,7 +5,7 @@
 
 roslaunch raspicam_node camerav1_1280x720.launch
 
-use `rosrun image_view image_view image:=/camera/image _image_transport:=compressed` to view it
+use `rosrun image_view image_view image:=/raspicam_node/image _image_transport:=compressed` to view it
 
 ### Topics
 * /raspicam_node/compressed: Publishes sensor_msgs/CompressedImage with jpeg from the camera module.
@@ -26,3 +26,25 @@ Parameters:
 tutorial thing: [ARタグの姿勢を取得](http://ishi.main.jp/ros/ros_ar_indiv.html)
 http://wikiwiki.jp/naonaorange/?ROS%2FPackage%2Far_track_alvar
 https://github.com/ros-perception/ar_track_alvar/blob/kinetic-devel/ar_track_alvar/launch/pr2_indiv.launch
+
+base launch file on pr2_indiv_no_kinect.launch
+
+This only reads sensor_msgs/Image and not sensor_msgs/CompressedImage(which is the output of raspicam_node), so I rewrote raspicam_node to output sensor_msgs/Image. Hopefully it'll work...
+
+-> it didn't. I must [convert the compressed image to image](https://answers.ros.org/question/35183/compressed-image-to-image/), using republish
+`rosrun image_transport republish compressed in:=(in_base_topic) raw out:=(out_base_topic)`
+In this case,
+```
+rosrun image_transport republish compressed in:=/raspicam_nodimage raw out:=/raspicam_node/image/image_raw
+```
+I can put this in a launch file as a node. Use args="compressed in:=/raspicam_nodimage raw out:=/raspicam_node/image/image_raw"(http://wiki.ros.org/roslaunch/XML/node)
+
+
+The launch file for AR_track_alvar is in mmm_control package, name ar_track.launch. You can see the visualization by subscribing to /visualization_marker in RVIZ.
+
+So, to get marker recognition...
+```
+in separate terminals,
+$roslaunch mmm_control robot.launch
+$rosrun image_transport republish compressed in:=/raspicam_node/image raw out:=/raspicam_node/image/image_raw
+$roslaunch mmm_control ar_track.launch
