@@ -1,5 +1,8 @@
 # Camera
-
+## publish USB camera as ROS node
+* [Cameras -ROS.org](http://wiki.ros.org/Sensors/Cameras)
+* [How to connect to an IEEE 1394 camera](http://wiki.ros.org/camera1394/Tutorials/ConnectingToIEEE1394Camera)
+Get the `ros-kinetic-camera1394` package. Also get the `coriander` package for checking connectivity to cameras
 ## publish RasPi camera as ROS node
 [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node) seems perfect for my purpose
 
