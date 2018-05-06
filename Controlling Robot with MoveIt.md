@@ -73,6 +73,23 @@ In a Python script, set up a callback function for rostopic /joint_trajectory_ac
 ## move robot to preset pose
 use [named targets](https://answers.ros.org/question/253399/easy-access-to-robot-poses-created-using-the-moveit-setup-assistant/): [documentation](http://docs.ros.org/indigo/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroup.html#af6850334bb1b4f12e457257550d5f92c)
 
+## [MoveIt! Tutorials](http://docs.ros.org/kinetic/api/moveit_tutorials/html/doc/pr2_tutorials/planning/src/doc/move_group_interface_tutorial.html)
+
+* plan Cartesian Paths by specifying list of waypoints.
+* add/remove/attach/detach objects by defining [CollisionObject Message](http://docs.ros.org/kinetic/api/moveit_msgs/html/msg/CollisionObject.html). Send to `planning_scene_interface.addCollisionObjects()`
+
+## Collision Objects
+Use the `PlanningSceneInterface.add_mesh()` method(see [PlanningSceneInterface source code](https://github.com/ros-planning/moveit_commander/blob/indigo-devel/src/moveit_commander/planning_scene_interface.py)). Be careful about the STL file path- The python program is not run from where the program is, so you must provide the absolute path of the STL file. I did it by using `os.path.join(rospkg.RosPack().get_path("mayfes"), "./path/to/stl")`. Also, calling `add_mesh()` once is not enough, if you want to attach the collision object to a moving frame. Call it every time you want to update its position!
+
+## Issue with pyassimp ...
+`add_mesh()` may not work, if you don't have assimp.
+
+* [moveit_commander fails in Kinetic due to pyassimp regression #86](https://github.com/ros-planning/moveit/issues/86)
+
+1. git clone assimp, create makefile with `cmake CMakeLists.txt -G 'Unix Makefiles'`
+1. sudo make install
+
+
 ## links I should really read:
 http://wiki.ros.org/robot_mechanism_controllers/JointTrajectoryActionController
 
