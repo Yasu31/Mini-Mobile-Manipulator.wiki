@@ -93,7 +93,7 @@ systemctl enable rc-local.service
 ```
 use the IP address after "src" in the email(I set up eduroam & iPhone's hotspot with it)
 
-may need to set to automatically connect to wifi: https://askubuntu.com/questions/16376/connect-to-network-before-user-login
+may need to set to automatically connect to wifi: https://askubuntu.com/questions/16376/connect-to-network-before-user-login (select option "for all users" when setting up the wifi!)
 
 **As a bonus, by running the script with arguments, it can send any email you want it to!**
 ```

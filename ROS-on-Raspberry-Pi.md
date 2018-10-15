@@ -108,6 +108,11 @@ ssh pi@192.168.3.255
 It will probably fail. Do `sudo raspi-config` and enable SSH.
 ```
 to do SSH, refer to [this page](https://github.com/Yasu31/transformer-robots-seminar)
+
+### SSH just with `ssh pi@<hostname>.local`
+* https://www.raspberrypi.org/forums/viewtopic.php?t=7280
+The MMM Pi's hostname is *mmm*
+
 ## setup environment for Remote Desktop
 ```
 sudo apt install xrdp

@@ -1,8 +1,28 @@
 # Camera
+
 ## publish USB camera as ROS node
 * [Cameras -ROS.org](http://wiki.ros.org/Sensors/Cameras)
 * [How to connect to an IEEE 1394 camera](http://wiki.ros.org/camera1394/Tutorials/ConnectingToIEEE1394Camera)
 Get the `ros-kinetic-camera1394` package. Also get the `coriander` package for checking connectivity to cameras
+## USB camera### [How to Connect to an IEEE 1394 Camera](http://wiki.ros.org/camera1394/Tutorials/ConnectingToIEEE1394Camera)
+Get the camera1394 package with `sudo apt install ros-kinetic-camera1394; rosdep install camera1394; rosmake camera1394`
+
+Use the "coriander" tool to check connectivity to IIDC cameras.
+
+But this doesn't work for my camera...
+
+### [cv_camera driver](http://wiki.ros.org/cv_camera)
+```
+sudo apt install ros-kinetic-cv-camera
+rosparam set cv_camera/device_id 1
+rosrun cv_camera cv_camera_node
+```
+This one works!
+
+### [ROS cameras](http://wiki.ros.org/Sensors/Cameras)
+`sudo apt install ros-kinetic-camera-calibration` for calibration
+
+
 ## publish RasPi camera as ROS node
 [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node) seems perfect for my purpose
 
